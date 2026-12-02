@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [20.30.5] - 2026-12-02
+
+- Fixed SimBrief import, keeping LAT/LNG waypoints on import
+
+## [20.30.4] - 2026-06-10
+
 - Refactored `import` usage
 
 ## [20.30.3] - 2026-04-19

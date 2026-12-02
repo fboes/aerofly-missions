@@ -71,7 +71,7 @@ export class SimBrief {
         destinationRunwayCheckpoint.type = "destination_runway";
         mission.checkpoints = [originCheckpoint, departureRunwayCheckpoint].concat(simbriefPayload.navlog
             .filter((navlogItem) => {
-            return navlogItem.type !== "ltlg";
+            return navlogItem.ident !== "TOC" && navlogItem.ident !== "TOD";
         })
             .map((navlogItem) => {
             const m = new MissionCheckpoint();

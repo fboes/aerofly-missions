@@ -17,9 +17,9 @@
   },
   "scripts": {
     "start": "./dist/aerofly-missions.js",
-    "test": "cd dist && node --test",
-    "test:coverage": "cd dist && node --test --experimental-test-coverage",
-    "test:watch": "cd dist && node --test --watch",
+    "test": "node --test dist/**/*.test.js",
+    "test:coverage": "node --test --experimental-test-coverage dist/**/*.test.js",
+    "test:watch": "node --test --watch dist/**/*.test.js",
     "prettier": "npx prettier --cache --write .",
     "prettier-check": "npx prettier --cache --check .",
     "eslint": "npx eslint",

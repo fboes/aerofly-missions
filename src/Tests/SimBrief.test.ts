@@ -40,8 +40,8 @@ describe("SimBriefTest test", () => {
     assert.equal(mission.checkpoints.length, 11);
     assert.equal(mission.origin_icao, "KEYW");
     assert.equal(mission.destination_icao, "KMIA");
-    assert.equal(mission.checkpoints[0].name, mission.origin_icao);
-    assert.equal(mission.checkpoints[mission.checkpoints.length - 1].name, mission.destination_icao);
+    assert.equal(mission.checkpoints[0]?.name, mission.origin_icao);
+    assert.equal(mission.checkpoints[mission.checkpoints.length - 1]?.name, mission.destination_icao);
   });
 
   it("should parse Aerofly static mission correctly", () => {
@@ -56,13 +56,13 @@ describe("SimBriefTest test", () => {
     assert.equal(mission.checkpoints.length, 13);
     assert.equal(mission.origin_icao, "KEYW");
     assert.equal(mission.destination_icao, "KMIA");
-    assert.equal(mission.checkpoints[0].name, mission.origin_icao);
-    assert.equal(mission.checkpoints[0].icao_region, "K7");
-    assert.equal(mission.checkpoints[2].name, "CARNU");
-    assert.equal(mission.checkpoints[2].icao_region, "K7");
-    assert.equal(mission.checkpoints[3].name, "SNDBR");
-    assert.equal(mission.checkpoints[3].icao_region, "K7");
-    assert.equal(mission.checkpoints[mission.checkpoints.length - 1].name, mission.destination_icao);
+    assert.equal(mission.checkpoints[0]?.name, mission.origin_icao);
+    assert.equal(mission.checkpoints[0]?.icao_region, "K7");
+    assert.equal(mission.checkpoints[2]?.name, "CARNU");
+    assert.equal(mission.checkpoints[2]?.icao_region, "K7");
+    assert.equal(mission.checkpoints[3]?.name, "SNDBR");
+    assert.equal(mission.checkpoints[3]?.icao_region, "K7");
+    assert.equal(mission.checkpoints[mission.checkpoints.length - 1]?.name, mission.destination_icao);
     assert.equal(mission.conditions.wind_speed, 5);
     assert.equal(mission.conditions.wind_gusts, 0);
     assert.equal(mission.conditions.wind_direction, 190);
@@ -94,8 +94,8 @@ describe("SimBriefTest test", () => {
     assert.equal(mission.checkpoints.length, 9);
     assert.equal(mission.origin_icao, "KEYW");
     assert.equal(mission.destination_icao, "KMIA");
-    assert.equal(mission.checkpoints[0].name, mission.origin_icao);
-    assert.equal(mission.checkpoints[mission.checkpoints.length - 1].name, mission.destination_icao);
+    assert.equal(mission.checkpoints[0]?.name, mission.origin_icao);
+    assert.equal(mission.checkpoints[mission.checkpoints.length - 1]?.name, mission.destination_icao);
     assert.equal(mission.conditions.wind_speed, 10);
     assert.equal(mission.conditions.wind_gusts, 20);
     assert.equal(mission.conditions.wind_direction, 80);

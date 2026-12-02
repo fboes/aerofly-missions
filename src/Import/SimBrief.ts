@@ -26,7 +26,7 @@ export type SimBriefApiPayloadAirport = {
 };
 export type SimBriefApiPayloadNavlogItem = {
   ident: string;
-  type: "ltlg" | "wpt" | "vor" | "apt";
+  type: "ltlg" | "wpt" | "vor" | "apt" | "ndb";
   icao_region: string;
   pos_lat: string;
   pos_long: string;
@@ -180,7 +180,7 @@ export class SimBrief {
     mission.checkpoints = [originCheckpoint, departureRunwayCheckpoint].concat(
       simbriefPayload.navlog
         .filter((navlogItem: SimBriefApiPayloadNavlogItem): boolean => {
-          return navlogItem.type !== "ltlg";
+          return navlogItem.ident !== "TOC" && navlogItem.ident !== "TOD";
         })
         .map((navlogItem: SimBriefApiPayloadNavlogItem): MissionCheckpoint => {
           const m = new MissionCheckpoint();
