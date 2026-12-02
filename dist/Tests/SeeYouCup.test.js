@@ -8,13 +8,13 @@ describe("SeeYouCupTest test", () => {
     it("should parse SeeYouCup file correctly", () => {
         const pln = new SeeYouCup(readFileFromRoot("./src/Tests/fixtures/seeyou-tasks.cup"));
         assert.equal(pln.waypoints.length, 5);
-        assert.equal(pln.waypoints[0].identifier, "MARCELMA");
-        assert.equal(pln.waypoints[0].type, "USER WAYPOINT");
-        assertEqualsRounded(pln.waypoints[0].lat, -41.4577, 4);
-        assertEqualsRounded(pln.waypoints[0].lon, -72.9186, 4);
-        assert.equal(pln.waypoints[0].elevationMeter, 115);
-        assert.equal(pln.waypoints[1].identifier, "VOLC_NCA");
-        assert.equal(pln.waypoints[1].type, "USER WAYPOINT");
+        assert.equal(pln.waypoints[0]?.identifier, "MARCELMA");
+        assert.equal(pln.waypoints[0]?.type, "USER WAYPOINT");
+        assertEqualsRounded(pln.waypoints[0]?.lat, -41.4577, 4);
+        assertEqualsRounded(pln.waypoints[0]?.lon, -72.9186, 4);
+        assert.equal(pln.waypoints[0]?.elevationMeter, 115);
+        assert.equal(pln.waypoints[1]?.identifier, "VOLC_NCA");
+        assert.equal(pln.waypoints[1]?.type, "USER WAYPOINT");
         assert.equal(pln.cruisingAltFt, undefined);
         assert.equal(pln.departureRunway, undefined);
         assert.equal(pln.destinationRunway, undefined);

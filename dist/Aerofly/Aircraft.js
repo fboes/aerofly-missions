@@ -883,12 +883,18 @@ export const AircraftFinder = {
         const aircraft = AircraftCollection.find((a) => {
             return a.aeroflyCode === aeroflyAircraftCode;
         }) ?? AircraftCollection[0];
+        if (!aircraft) {
+            return undefined;
+        }
         return AircraftFinder.convertToAircraft(aircraft);
     },
     getByIcaoCode: (icaoCode) => {
         const aircraft = AircraftCollection.find((a) => {
             return a.icaoCode === icaoCode;
         }) ?? AircraftCollection[0];
+        if (!aircraft) {
+            return undefined;
+        }
         return AircraftFinder.convertToAircraft(aircraft);
     },
     convertToAircraft: (aircraft) => {

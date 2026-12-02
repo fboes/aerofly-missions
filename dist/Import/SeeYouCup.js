@@ -17,13 +17,13 @@ export class SeeYouCup extends GarminFpl {
             .filter((parts) => {
             return parts.length > 5 && parts[0] !== "name";
         })
-            .map((parts) => {
+            .map((parts, index) => {
             return {
-                identifier: this.convertIdentifier(parts[1]),
+                identifier: this.convertIdentifier(parts[1] ?? `WP-${index.toString().padStart(4, "0")}`),
                 type: this.convertWaypointType(Number(parts[2])),
-                lat: this.convertCoordinate(parts[3]),
-                lon: this.convertCoordinate(parts[4]),
-                elevationMeter: this.convertAltitude(parts[5]),
+                lat: this.convertCoordinate(parts[3] ?? "0"),
+                lon: this.convertCoordinate(parts[4] ?? "0"),
+                elevationMeter: this.convertAltitude(parts[5] ?? "0"),
             };
         });
     }

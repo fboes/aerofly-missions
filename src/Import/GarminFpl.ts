@@ -78,7 +78,7 @@ export class GarminFpl {
 
   protected getXmlNode(xml: string, tag: string): string {
     const match = xml.match(new RegExp(`<${tag}[^>]*>(.*?)</${tag}>`, "ms"));
-    return match ? Quote.unXml(match[1]) : "";
+    return match ? Quote.unXml(match[1] ?? "") : "";
   }
 
   protected getXmlNodes(xml: string, tag: string): string[] {
@@ -90,7 +90,7 @@ export class GarminFpl {
   protected getXmlAttribute(xml: string, attribute: string): string {
     const regex = new RegExp(` ${attribute}="(.*?)"`, "ms");
     const match = xml.match(regex);
-    return match ? Quote.unXml(match[1]) : "";
+    return match ? Quote.unXml(match[1] ?? "") : "";
   }
 }
 

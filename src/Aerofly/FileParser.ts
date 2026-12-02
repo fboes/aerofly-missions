@@ -14,15 +14,15 @@ export class FileParser {
   }
 
   getValue(subject: string, key: string, defaultValue: string = ""): string {
-    const match = subject.match(new RegExp("(?:\\]\\s*\\[" + key + "\\]\\s*\\[)([^\\]]*)(?:\\])"));
-    return match ? match[1] : defaultValue;
+    const match = subject.match(new RegExp("(?:\\]\\s*\\[" + key + "\\]\\s*\\[)([^\\]]*)(?:\\])")) ?? [];
+    return match[1] ?? defaultValue;
   }
 
   getValues(subject: string, key: string): string[] {
     const match = subject.matchAll(new RegExp("(?:\\]\\s*\\[" + key + "\\]\\s*\\[)([^\\]]*)(?:\\])", "gm"));
     return match
       ? Array.from(match).map((m) => {
-          return m[1];
+          return m[1] ?? "";
         })
       : [];
   }

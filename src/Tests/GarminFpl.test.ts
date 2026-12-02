@@ -11,16 +11,16 @@ describe("GarminFpl Tests", () => {
     const gpl = new GarminFpl(readFileFromRoot("./src/Tests/fixtures/KBLI.fpl"));
 
     assert.equal(gpl.waypoints.length, 5);
-    assert.equal(gpl.waypoints[0].identifier, "KCLM");
-    assert.equal(gpl.waypoints[0].type, "AIRPORT");
-    assert.equal(gpl.waypoints[0].countryCode, "K1");
-    assert.equal(gpl.waypoints[1].type, "USER WAYPOINT");
-    assert.equal(gpl.waypoints[2].type, "VOR");
-    assert.equal(gpl.waypoints[2].countryCode, "K1");
-    assert.equal(gpl.waypoints[3].type, "NDB");
-    assert.equal(gpl.waypoints[1].lat, 48.26409);
-    assert.equal(gpl.waypoints[4].lon, -122.537528);
-    assert.equal(gpl.waypoints[4].elevationMeter, undefined);
+    assert.equal(gpl.waypoints[0]?.identifier, "KCLM");
+    assert.equal(gpl.waypoints[0]?.type, "AIRPORT");
+    assert.equal(gpl.waypoints[0]?.countryCode, "K1");
+    assert.equal(gpl.waypoints[1]?.type, "USER WAYPOINT");
+    assert.equal(gpl.waypoints[2]?.type, "VOR");
+    assert.equal(gpl.waypoints[2]?.countryCode, "K1");
+    assert.equal(gpl.waypoints[3]?.type, "NDB");
+    assert.equal(gpl.waypoints[1]?.lat, 48.26409);
+    assert.equal(gpl.waypoints[4]?.lon, -122.537528);
+    assert.equal(gpl.waypoints[4]?.elevationMeter, undefined);
     assert.equal(gpl.cruisingAltFt, undefined);
     assert.equal(gpl.departureRunway, undefined);
     assert.equal(gpl.destinationRunway, undefined);
@@ -44,29 +44,29 @@ describe("GarminFpl Tests", () => {
 
     {
       assert.equal(gpl.waypoints.length, 6);
-      assert.equal(gpl.waypoints[0].identifier, "KLAS");
-      assert.equal(gpl.waypoints[0].type, "AIRPORT");
-      assert.equal(gpl.waypoints[0].countryCode, "K2");
+      assert.equal(gpl.waypoints[0]?.identifier, "KLAS");
+      assert.equal(gpl.waypoints[0]?.type, "AIRPORT");
+      assert.equal(gpl.waypoints[0]?.countryCode, "K2");
 
-      assert.equal(gpl.waypoints[1].identifier, "BLD");
-      assert.equal(gpl.waypoints[1].type, "VOR");
-      assert.equal(gpl.waypoints[1].countryCode, "K2");
+      assert.equal(gpl.waypoints[1]?.identifier, "BLD");
+      assert.equal(gpl.waypoints[1]?.type, "VOR");
+      assert.equal(gpl.waypoints[1]?.countryCode, "K2");
 
-      assert.equal(gpl.waypoints[2].identifier, "MEADS");
-      assert.equal(gpl.waypoints[2].type, "INT");
-      assert.equal(gpl.waypoints[2].countryCode, "K2");
+      assert.equal(gpl.waypoints[2]?.identifier, "MEADS");
+      assert.equal(gpl.waypoints[2]?.type, "INT");
+      assert.equal(gpl.waypoints[2]?.countryCode, "K2");
 
-      assert.equal(gpl.waypoints[3].identifier, "0L9");
-      assert.equal(gpl.waypoints[3].type, "AIRPORT");
-      assert.equal(gpl.waypoints[3].countryCode, "K2");
+      assert.equal(gpl.waypoints[3]?.identifier, "0L9");
+      assert.equal(gpl.waypoints[3]?.type, "AIRPORT");
+      assert.equal(gpl.waypoints[3]?.countryCode, "K2");
 
-      assert.equal(gpl.waypoints[4].identifier, "SV001");
-      assert.equal(gpl.waypoints[4].type, "USER WAYPOINT");
-      assert.equal(gpl.waypoints[4].countryCode, undefined);
+      assert.equal(gpl.waypoints[4]?.identifier, "SV001");
+      assert.equal(gpl.waypoints[4]?.type, "USER WAYPOINT");
+      assert.equal(gpl.waypoints[4]?.countryCode, undefined);
 
-      assert.equal(gpl.waypoints[5].identifier, "KLAS");
-      assert.equal(gpl.waypoints[5].type, "AIRPORT");
-      assert.equal(gpl.waypoints[5].countryCode, "K2");
+      assert.equal(gpl.waypoints[5]?.identifier, "KLAS");
+      assert.equal(gpl.waypoints[5]?.type, "AIRPORT");
+      assert.equal(gpl.waypoints[5]?.countryCode, "K2");
     }
 
     // Convert FPL to Mission
@@ -74,29 +74,29 @@ describe("GarminFpl Tests", () => {
     {
       assert.equal(mission.checkpoints.length, 6);
 
-      assert.equal(mission.checkpoints[0].name, "KLAS");
-      assert.equal(mission.checkpoints[0].type, "origin");
-      assert.equal(mission.checkpoints[0].icao_region, "K2");
+      assert.equal(mission.checkpoints[0]?.name, "KLAS");
+      assert.equal(mission.checkpoints[0]?.type, "origin");
+      assert.equal(mission.checkpoints[0]?.icao_region, "K2");
 
-      assert.equal(mission.checkpoints[1].name, "BLD");
-      assert.equal(mission.checkpoints[1].type, "waypoint");
-      assert.equal(mission.checkpoints[1].icao_region, "K2");
+      assert.equal(mission.checkpoints[1]?.name, "BLD");
+      assert.equal(mission.checkpoints[1]?.type, "waypoint");
+      assert.equal(mission.checkpoints[1]?.icao_region, "K2");
 
-      assert.equal(mission.checkpoints[2].name, "MEADS");
-      assert.equal(mission.checkpoints[2].type, "waypoint");
-      assert.equal(mission.checkpoints[2].icao_region, "K2");
+      assert.equal(mission.checkpoints[2]?.name, "MEADS");
+      assert.equal(mission.checkpoints[2]?.type, "waypoint");
+      assert.equal(mission.checkpoints[2]?.icao_region, "K2");
 
-      assert.equal(mission.checkpoints[3].name, "0L9");
-      assert.equal(mission.checkpoints[3].type, "waypoint");
-      assert.equal(mission.checkpoints[3].icao_region, "K2");
+      assert.equal(mission.checkpoints[3]?.name, "0L9");
+      assert.equal(mission.checkpoints[3]?.type, "waypoint");
+      assert.equal(mission.checkpoints[3]?.icao_region, "K2");
 
-      assert.equal(mission.checkpoints[4].name, "SV001");
-      assert.equal(mission.checkpoints[4].type, "waypoint");
-      assert.equal(mission.checkpoints[4].icao_region, null);
+      assert.equal(mission.checkpoints[4]?.name, "SV001");
+      assert.equal(mission.checkpoints[4]?.type, "waypoint");
+      assert.equal(mission.checkpoints[4]?.icao_region, null);
 
-      assert.equal(mission.checkpoints[5].name, "KLAS");
-      assert.equal(mission.checkpoints[5].type, "destination");
-      assert.equal(mission.checkpoints[5].icao_region, "K2");
+      assert.equal(mission.checkpoints[5]?.name, "KLAS");
+      assert.equal(mission.checkpoints[5]?.type, "destination");
+      assert.equal(mission.checkpoints[5]?.icao_region, "K2");
 
       assert.equal(mission.origin_icao, "KLAS");
       assert.equal(mission.destination_icao, "KLAS");

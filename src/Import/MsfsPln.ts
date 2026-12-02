@@ -83,7 +83,7 @@ export class MsfsPln extends GarminFpl {
       }
       return 0;
     });
-    return new LonLat(numbers[1], numbers[0], Number(parts[2] || 0) / Units.feetPerMeter);
+    return new LonLat(numbers[1] ?? 0, numbers[0] ?? 0, Number(parts[2] || 0) / Units.feetPerMeter);
   }
 }
 

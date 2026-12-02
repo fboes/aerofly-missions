@@ -11,13 +11,13 @@ describe(XplaneFms.name, () => {
         const fms = new XplaneFms(readFileFromRoot("./src/Tests/fixtures/EGCC-EDDF.fms"));
         {
             assert.equal(fms.waypoints.length, 17);
-            assert.equal(fms.waypoints[0].identifier, "EGCC");
-            assert.equal(fms.waypoints[0].type, "AIRPORT");
-            assert.equal(fms.waypoints[1].type, "USER WAYPOINT");
-            assert.equal(fms.waypoints[1].lat, 53.2064);
-            assert.equal(fms.waypoints[1].lon, -0.861111);
-            assert.equal(fms.waypoints[1].elevationMeter, 18400 / Units.feetPerMeter);
-            assert.equal(fms.waypoints[2].elevationMeter, 35000 / Units.feetPerMeter);
+            assert.equal(fms.waypoints[0]?.identifier, "EGCC");
+            assert.equal(fms.waypoints[0]?.type, "AIRPORT");
+            assert.equal(fms.waypoints[1]?.type, "USER WAYPOINT");
+            assert.equal(fms.waypoints[1]?.lat, 53.2064);
+            assert.equal(fms.waypoints[1]?.lon, -0.861111);
+            assert.equal(fms.waypoints[1]?.elevationMeter, 18400 / Units.feetPerMeter);
+            assert.equal(fms.waypoints[2]?.elevationMeter, 35000 / Units.feetPerMeter);
             assert.equal(fms.cruisingAltFt, 35000);
             assert.equal(fms.departureRunway, undefined);
             assert.equal(fms.destinationRunway, undefined);
@@ -35,14 +35,14 @@ describe(XplaneFms.name, () => {
         const secondFms = new XplaneFms(exportFms.toString());
         {
             assert.equal(secondFms.waypoints.length, fms.waypoints.length);
-            assert.equal(secondFms.waypoints[0].identifier, fms.waypoints[0].identifier);
-            assert.equal(secondFms.waypoints[16].identifier, fms.waypoints[16].identifier);
+            assert.equal(secondFms.waypoints[0]?.identifier, fms.waypoints[0]?.identifier);
+            assert.equal(secondFms.waypoints[16]?.identifier, fms.waypoints[16]?.identifier);
             secondFms.waypoints.forEach((wp, index) => {
-                if (fms.waypoints[index].type !== "NDB") {
-                    assert.equal(wp.type, fms.waypoints[index].type);
+                if (fms.waypoints[index]?.type !== "NDB") {
+                    assert.equal(wp.type, fms.waypoints[index]?.type);
                 }
-                assert.equal(wp.lat, fms.waypoints[index].lat);
-                assert.equal(wp.lon, fms.waypoints[index].lon);
+                assert.equal(wp.lat, fms.waypoints[index]?.lat);
+                assert.equal(wp.lon, fms.waypoints[index]?.lon);
             });
             assert.equal(secondFms.cruisingAltFt, fms.cruisingAltFt);
         }
@@ -51,11 +51,11 @@ describe(XplaneFms.name, () => {
         {
             const fms = new XplaneFms(readFileFromRoot("./src/Tests/fixtures/egov-lnavmap.fms"));
             assert.equal(fms.waypoints.length, 16);
-            assert.equal(fms.waypoints[0].identifier, "EGOV");
-            assert.equal(fms.waypoints[0].type, "AIRPORT");
-            assert.equal(fms.waypoints[1].type, "USER WAYPOINT");
-            assertEqualsRounded(fms.waypoints[1].elevationMeter ?? 0, 762, 0);
-            assertEqualsRounded(fms.waypoints[2].elevationMeter ?? 0, 762, 0);
+            assert.equal(fms.waypoints[0]?.identifier, "EGOV");
+            assert.equal(fms.waypoints[0]?.type, "AIRPORT");
+            assert.equal(fms.waypoints[1]?.type, "USER WAYPOINT");
+            assertEqualsRounded(fms.waypoints[1]?.elevationMeter ?? 0, 762, 0);
+            assertEqualsRounded(fms.waypoints[2]?.elevationMeter ?? 0, 762, 0);
             assert.equal(fms.cruisingAltFt, 2500);
         }
     });
@@ -63,12 +63,12 @@ describe(XplaneFms.name, () => {
         const fms = new XplaneFms(readFileFromRoot("./src/Tests/fixtures/EFMA-lnavmap.fms"));
         {
             assert.equal(fms.waypoints.length, 11);
-            assert.equal(fms.waypoints[0].identifier, "EFMA");
-            assert.equal(fms.waypoints[0].type, "AIRPORT");
-            assert.equal(fms.waypoints[1].type, "USER WAYPOINT");
-            assert.equal(fms.waypoints[4].type, "VOR");
-            assert.equal(fms.waypoints[5].type, "NDB");
-            assertEqualsRounded(fms.waypoints[1].elevationMeter ?? 0, 68.22, 2);
+            assert.equal(fms.waypoints[0]?.identifier, "EFMA");
+            assert.equal(fms.waypoints[0]?.type, "AIRPORT");
+            assert.equal(fms.waypoints[1]?.type, "USER WAYPOINT");
+            assert.equal(fms.waypoints[4]?.type, "VOR");
+            assert.equal(fms.waypoints[5]?.type, "NDB");
+            assertEqualsRounded(fms.waypoints[1]?.elevationMeter ?? 0, 68.22, 2);
             assert.equal(fms.cruisingAltFt, 2500);
         }
         // Convert FMS to Mission
@@ -76,10 +76,10 @@ describe(XplaneFms.name, () => {
         {
             assert.equal(mission.checkpoints.length, 11);
             assert.equal(mission.flight_setting, Mission.FLIGHT_SETTING_TAXI);
-            assert.equal(mission.checkpoints[0].type, MissionCheckpoint.TYPE_ORIGIN);
-            assert.equal(mission.checkpoints[1].type, MissionCheckpoint.TYPE_DEPARTURE_RUNWAY);
-            assert.equal(mission.checkpoints[9].type, MissionCheckpoint.TYPE_DESTINATION_RUNWAY);
-            assert.equal(mission.checkpoints[10].type, MissionCheckpoint.TYPE_DESTINATION);
+            assert.equal(mission.checkpoints[0]?.type, MissionCheckpoint.TYPE_ORIGIN);
+            assert.equal(mission.checkpoints[1]?.type, MissionCheckpoint.TYPE_DEPARTURE_RUNWAY);
+            assert.equal(mission.checkpoints[9]?.type, MissionCheckpoint.TYPE_DESTINATION_RUNWAY);
+            assert.equal(mission.checkpoints[10]?.type, MissionCheckpoint.TYPE_DESTINATION);
         }
     });
     it("should parse ENHD_local_flight.fms and check runways", () => {

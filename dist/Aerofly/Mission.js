@@ -130,6 +130,9 @@ export class Mission {
      * @param aircraft will set all relevant properties in this missoion
      */
     setAircraft(aircraft) {
+        if (aircraft === undefined) {
+            return;
+        }
         this._aircraft_name = aircraft.aeroflyCode;
         this._aircraft_icao = aircraft.icaoCode;
         this.aircraft_livery = "";
@@ -251,12 +254,13 @@ export class Mission {
         const flight_category = this.conditions.getFlightCategory(this.origin_country !== "US");
         this.syncCruiseSpeed();
         this.calculateCheckpoints();
-        this.origin_icao = this.checkpoints[0].name;
+        const firstWp = this.checkpoints[0];
+        this.origin_icao = firstWp?.name ?? "";
         this.origin_lon_lat = LonLat.fromMainMcf(mainMcf.flight_setting.position);
         const checkpointDepartureRunway = this.checkpoints.find((c) => {
             return c.type === MissionCheckpoint.TYPE_DEPARTURE_RUNWAY;
         });
-        const distanceOriginAircraft = this.origin_lon_lat.getDistanceTo(this.checkpoints[0].lon_lat);
+        const distanceOriginAircraft = firstWp ? this.origin_lon_lat.getDistanceTo(firstWp.lon_lat) : 0;
         if (distanceOriginAircraft > 2) {
             this.warnings.push(`Position of aircraft too far away from origin of flight plan: ${distanceOriginAircraft.toFixed(2)} NM`);
             if (checkpointDepartureRunway) {
@@ -277,11 +281,13 @@ export class Mission {
         };
         this.origin_dir = convertMatrixToDegree(mainMcf.flight_setting.orientation);
         const checkpointDestination = this.findCheckPointByType(MissionCheckpoint.TYPE_DESTINATION) ?? this.checkpoints[this.checkpoints.length - 1];
-        this.destination_icao = structuredClone(checkpointDestination.name);
-        this.destination_dir = structuredClone(checkpointDestination.direction);
-        this.destination_lon_lat = checkpointDestination.lon_lat.clone();
+        if (checkpointDestination) {
+            this.destination_icao = structuredClone(checkpointDestination.name);
+            this.destination_dir = structuredClone(checkpointDestination.direction);
+            this.destination_lon_lat = checkpointDestination.lon_lat.clone();
+        }
         const checkpointDestinationRunway = this.findCheckPointByType(MissionCheckpoint.TYPE_DESTINATION_RUNWAY) ?? checkpointDestination;
-        if (ils) {
+        if (checkpointDestinationRunway && ils) {
             checkpointDestinationRunway.frequency_mhz = ils;
         }
         this.setAutoTitleDescription(flight_category);
@@ -333,34 +339,42 @@ export class Mission {
             : undefined;
         // TODO: If no runways exist, check for gpl.departureRunway / gpl.destinationRunway
         // Set origin to runway if exists
-        this.origin_icao = this.checkpoints[0].type === MissionCheckpoint.TYPE_ORIGIN ? this.checkpoints[0].name : "";
-        this.origin_dir = departureRunwayDirection ?? this.checkpoints[1].direction;
-        this.origin_lon_lat =
-            departureRunway?.lon_lat.getRelativeCoordinates(0.002, (departureRunwayDirection ?? 0) + 180) ??
-                this.checkpoints[0].lon_lat.clone();
+        const firstWp = this.checkpoints[0];
+        if (firstWp) {
+            this.origin_icao = firstWp.type === MissionCheckpoint.TYPE_ORIGIN ? firstWp.name : "";
+            this.origin_dir = departureRunwayDirection ?? this.checkpoints[1]?.direction ?? 0;
+            this.origin_lon_lat =
+                departureRunway?.lon_lat.getRelativeCoordinates(0.002, (departureRunwayDirection ?? 0) + 180) ??
+                    firstWp.lon_lat.clone();
+        }
         // Set destination to runway if exists
         const checkpointDestination = this.findCheckPointByType(MissionCheckpoint.TYPE_DESTINATION) ?? this.checkpoints[this.checkpoints.length - 1];
         this.destination_icao =
-            checkpointDestination.type === MissionCheckpoint.TYPE_DESTINATION ? checkpointDestination.name : "";
-        this.destination_dir = destinationRunwayDirection ?? checkpointDestination.direction;
+            checkpointDestination?.type === MissionCheckpoint.TYPE_DESTINATION ? checkpointDestination?.name : "";
+        this.destination_dir = destinationRunwayDirection ?? checkpointDestination?.direction ?? 0;
         this.destination_lon_lat =
             destinationRunway?.lon_lat.getRelativeCoordinates(0.5, destinationRunwayDirection ?? 0) ??
-                checkpointDestination.lon_lat.clone();
+                checkpointDestination?.lon_lat.clone() ??
+                this.destination_lon_lat;
         return this;
     }
     reverseWaypoints() {
         this.checkpoints = this.checkpoints.reverse();
-        if (this.checkpoints[0].type === MissionCheckpoint.TYPE_DESTINATION) {
-            this.checkpoints[0].type = MissionCheckpoint.TYPE_ORIGIN;
+        const cpFirst = this.checkpoints[0];
+        if (cpFirst && cpFirst.type === MissionCheckpoint.TYPE_DESTINATION) {
+            cpFirst.type = MissionCheckpoint.TYPE_ORIGIN;
         }
-        if (this.checkpoints[1].type === MissionCheckpoint.TYPE_DESTINATION_RUNWAY) {
-            this.checkpoints[1].type = MissionCheckpoint.TYPE_DEPARTURE_RUNWAY;
+        const cpSecond = this.checkpoints[1];
+        if (cpSecond && cpSecond.type === MissionCheckpoint.TYPE_DESTINATION_RUNWAY) {
+            cpSecond.type = MissionCheckpoint.TYPE_DEPARTURE_RUNWAY;
         }
-        if (this.checkpoints[this.checkpoints.length - 2].type === MissionCheckpoint.TYPE_DEPARTURE_RUNWAY) {
-            this.checkpoints[this.checkpoints.length - 2].type = MissionCheckpoint.TYPE_DESTINATION_RUNWAY;
+        const cpSecondLast = this.checkpoints[this.checkpoints.length - 2];
+        if (cpSecondLast && cpSecondLast.type === MissionCheckpoint.TYPE_DEPARTURE_RUNWAY) {
+            cpSecondLast.type = MissionCheckpoint.TYPE_DESTINATION_RUNWAY;
         }
-        if (this.checkpoints[this.checkpoints.length - 1].type === MissionCheckpoint.TYPE_ORIGIN) {
-            this.checkpoints[this.checkpoints.length - 1].type = MissionCheckpoint.TYPE_DESTINATION;
+        const cpLast = this.checkpoints[this.checkpoints.length - 1];
+        if (cpLast && cpLast.type === MissionCheckpoint.TYPE_ORIGIN) {
+            cpLast.type = MissionCheckpoint.TYPE_DESTINATION;
         }
         const tmp_dir = this.origin_dir;
         const tmp_icao = this.origin_icao;
@@ -683,9 +697,9 @@ export class Mission {
             case MissionCheckpoint.TYPE_DESTINATION:
                 return this.checkpoints[this.checkpoints.length - 1];
             case MissionCheckpoint.TYPE_DEPARTURE_RUNWAY:
-                return this.checkpoints[1].type === type ? this.checkpoints[1] : undefined;
+                return this.checkpoints[1]?.type === type ? this.checkpoints[1] : undefined;
             case MissionCheckpoint.TYPE_DESTINATION_RUNWAY:
-                return this.checkpoints[this.checkpoints.length - 2].type === type
+                return this.checkpoints[this.checkpoints.length - 2]?.type === type
                     ? this.checkpoints[this.checkpoints.length - 2]
                     : undefined;
             default:
@@ -699,6 +713,9 @@ export class Mission {
             throw new RangeError("Cannot add waypoint at start of flight plan");
         }
         const cpTo = this.checkpoints[index];
+        if (!cpTo) {
+            throw new RangeError("Unknown waypoint");
+        }
         const cp = new MissionCheckpoint();
         cp.lon_lat = cpTo.lon_lat.getRelativeCoordinates(distance, (cpTo.direction + 180) % 360);
         cp.lon_lat.altitude_ft += altitudeChange;
@@ -712,7 +729,13 @@ export class Mission {
             throw new RangeError("Cannot add waypoint at end of flight plan");
         }
         const cpFrom = this.checkpoints[index];
+        if (!cpFrom) {
+            throw new RangeError("Unknown waypoint");
+        }
         const cpTo = this.checkpoints[index + 1];
+        if (!cpTo) {
+            throw new RangeError("Unknown waypoint");
+        }
         const cp = new MissionCheckpoint();
         cp.lon_lat = cpFrom.lon_lat.getRelativeCoordinates(distance, cpTo.direction);
         cp.lon_lat.altitude_ft += altitudeChange;
@@ -817,13 +840,13 @@ export class MissionFactory extends FileParser {
         mission.callsign = this.getValue(tmmission_definition, "callsign");
         mission.origin_icao = this.getValue(tmmission_definition, "origin_icao");
         const origin_lon_lat = this.getNumberArray(tmmission_definition, "origin_lon_lat");
-        mission.origin_lon_lat.lon = origin_lon_lat[0];
-        mission.origin_lon_lat.lat = origin_lon_lat[1];
+        mission.origin_lon_lat.lon = origin_lon_lat[0] ?? 0;
+        mission.origin_lon_lat.lat = origin_lon_lat[1] ?? 0;
         mission.origin_dir = this.getNumber(tmmission_definition, "origin_dir");
         mission.destination_icao = this.getValue(tmmission_definition, "destination_icao");
         const destination_lon_lat = this.getNumberArray(tmmission_definition, "destination_lon_lat");
-        mission.destination_lon_lat.lon = destination_lon_lat[0];
-        mission.destination_lon_lat.lat = destination_lon_lat[1];
+        mission.destination_lon_lat.lon = destination_lon_lat[0] ?? 0;
+        mission.destination_lon_lat.lat = destination_lon_lat[1] ?? 0;
         mission.destination_dir = this.getNumber(tmmission_definition, "destination_dir");
         mission.cruise_altitude = this.getNumber(tmmission_conditions, "cruise_altitude", mission.cruise_altitude);
         mission.cruise_speed = this.getNumber(tmmission_conditions, "cruise_speed", mission.cruise_speed);
@@ -848,8 +871,8 @@ export class MissionFactory extends FileParser {
             cp.type = this.getValue(wp, "type");
             cp.name = this.getValue(wp, "name");
             const lon_lat = this.getNumberArray(wp, "lon_lat");
-            cp.lon_lat.lon = lon_lat[0];
-            cp.lon_lat.lat = lon_lat[1];
+            cp.lon_lat.lon = lon_lat[0] ?? 0;
+            cp.lon_lat.lat = lon_lat[1] ?? 0;
             cp.lon_lat.altitude_m = this.getNumber(wp, "altitude");
             cp.direction = this.getNumber(wp, "direction");
             cp.slope = this.getNumber(wp, "slope");

@@ -57,8 +57,8 @@ describe("MissionTest test", () => {
     assert.equal(mission.conditions.time.time_year, 2022);
     assert.equal(mission.conditions.turbulence_strength, 0.6595469187953649);
     assert.equal(mission.checkpoints.length, 5);
-    assert.equal(mission.checkpoints[4].name, "KBLI");
-    assert.equal(mission.checkpoints[1].lon_lat.altitude_m, 1676.3999463552018);
+    assert.equal(mission.checkpoints[4]?.name, "KBLI");
+    assert.equal(mission.checkpoints[1]?.lon_lat.altitude_m, 1676.3999463552018);
 
     //console.log(mission.toString());
   });

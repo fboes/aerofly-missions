@@ -19,7 +19,7 @@ export type GeoJsonFeature = GeoJSON.Feature & {
   };
 };
 
-export const GeoJsonTypes: { [key: string]: string } = {
+export const GeoJsonTypes = {
   ORIGIN_DESINTATION: "af-large_airport",
   AIRPORT: "af-medium_airport",
   VOR: "navaid-vor",
@@ -170,7 +170,10 @@ export class GeoJson implements GeoJSON.FeatureCollection {
         id: this.features.length,
         geometry: {
           type: "LineString",
-          coordinates: [this.features[0].geometry.coordinates, this.features[1].geometry.coordinates],
+          coordinates: [
+            this.features[0]?.geometry.coordinates ?? [0, 0],
+            this.features[1]?.geometry.coordinates ?? [0, 0],
+          ],
         },
         properties: {
           title: "Taxi",
@@ -206,8 +209,8 @@ export class GeoJson implements GeoJSON.FeatureCollection {
         geometry: {
           type: "LineString",
           coordinates: [
-            this.features[this.features.length - 2].geometry.coordinates,
-            this.features[this.features.length - 1].geometry.coordinates,
+            this.features[this.features.length - 2]?.geometry.coordinates ?? [0, 0],
+            this.features[this.features.length - 1]?.geometry.coordinates ?? [0, 0],
           ],
         },
         properties: {
@@ -229,6 +232,10 @@ export class GeoJson implements GeoJSON.FeatureCollection {
     mission.checkpoints.forEach((c, index) => {
       const turnRadius = this.getTurnRadius(c.ground_speed, mission.turn_time);
       const nextCheckpoint = mission.checkpoints[index + 1];
+
+      if (!nextCheckpoint) {
+        return;
+      }
 
       if (this.isHardTurnCheckpoint(c, nextCheckpoint, turnRadius)) {
         lineCoordinates.push(this.getGeoJsonPosition(c.lon_lat));

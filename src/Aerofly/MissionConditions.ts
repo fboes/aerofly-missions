@@ -179,7 +179,7 @@ export class MissionConditions {
     if (this.clouds.length < 1) {
       this.clouds.push(new MissionConditionsCloud());
     }
-    return this.clouds[0];
+    return this.clouds[0] ?? new MissionConditionsCloud();
   }
 
   /**
@@ -189,7 +189,7 @@ export class MissionConditions {
     if (this.clouds.length < 2) {
       this.clouds.push(new MissionConditionsCloud());
     }
-    return this.clouds[1];
+    return this.clouds[1] ?? new MissionConditionsCloud();
   }
 
   /**
@@ -199,7 +199,7 @@ export class MissionConditions {
     if (this.clouds.length < 3) {
       this.clouds.push(new MissionConditionsCloud());
     }
-    return this.clouds[2];
+    return this.clouds[2] ?? new MissionConditionsCloud();
   }
 
   set visibility_percent(percent: number) {

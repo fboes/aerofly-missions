@@ -19,25 +19,26 @@ export const Quote = {
   },
 
   unXml(text: string): string {
-    const cdataMatch = text.match(/^<!\[CDATA\[(.+?)\]\]>$/);
-    return cdataMatch
-      ? cdataMatch[1]
-      : text.replace(/&([a-z]+);/g, (m, inner: string) => {
-          switch (inner) {
-            case "lt":
-              return "<";
-            case "gt":
-              return ">";
-            case "amp":
-              return "&";
-            case "quot":
-              return '"';
-            case "apos":
-              return "'";
-            default:
-              return m;
-          }
-        });
+    const cdataMatch = text.match(/^<!\[CDATA\[(.+?)\]\]>$/) || [];
+    return (
+      cdataMatch[1] ||
+      text.replace(/&([a-z]+);/g, (m, inner: string) => {
+        switch (inner) {
+          case "lt":
+            return "<";
+          case "gt":
+            return ">";
+          case "amp":
+            return "&";
+          case "quot":
+            return '"';
+          case "apos":
+            return "'";
+          default:
+            return m;
+        }
+      })
+    );
   },
 
   html(text: string): string {

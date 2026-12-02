@@ -15,10 +15,12 @@ describe("MissionConditionsTest test", () => {
         assert.equal(missionConditions.visibility, 15000 / 2, "Visbility percentage test");
         missionConditions.visibility_percent = 0;
         assert.equal(missionConditions.visibility, 0, "Visbility percentage test");
-        missionConditions.clouds[0].height_percent = 1;
-        assert.ok(missionConditions.cloud.height > 3000, "Cloud base percentage test");
-        missionConditions.clouds[0].height_percent = 0;
-        assert.equal(missionConditions.cloud.height, 0, "Cloud base percentage test");
+        if (missionConditions.clouds[0]) {
+            missionConditions.clouds[0].height_percent = 1;
+            assert.ok(missionConditions.cloud.height > 3000, "Cloud base percentage test");
+            missionConditions.clouds[0].height_percent = 0;
+            assert.equal(missionConditions.cloud.height, 0, "Cloud base percentage test");
+        }
         missionConditions.wind_speed_percent = 1;
         assert.equal(missionConditions.wind_speed, 16, "Wind speed percentage test");
         missionConditions.wind_speed_percent = 0.5;

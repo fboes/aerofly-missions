@@ -901,20 +901,28 @@ export const AircraftCollection: AircraftBasic[] = [
 ];
 
 export const AircraftFinder = {
-  getByAeroflyCode: (aeroflyAircraftCode: string): Aircraft => {
+  getByAeroflyCode: (aeroflyAircraftCode: string): Aircraft | undefined => {
     const aircraft =
       AircraftCollection.find((a) => {
         return a.aeroflyCode === aeroflyAircraftCode;
       }) ?? AircraftCollection[0];
 
+    if (!aircraft) {
+      return undefined;
+    }
+
     return AircraftFinder.convertToAircraft(aircraft);
   },
 
-  getByIcaoCode: (icaoCode: string): Aircraft => {
+  getByIcaoCode: (icaoCode: string): Aircraft | undefined => {
     const aircraft =
       AircraftCollection.find((a) => {
         return a.icaoCode === icaoCode;
       }) ?? AircraftCollection[0];
+
+    if (!aircraft) {
+      return undefined;
+    }
 
     return AircraftFinder.convertToAircraft(aircraft);
   },

@@ -76,8 +76,8 @@ export class Arguments {
 
     let pointer = "title";
     args.forEach((a) => {
-      const match = a.match(/^[-]+([a-z-]+)$/);
-      if (match) {
+      const match = a.match(/^[-]+([a-z-]+)$/) || [];
+      if (match[1]) {
         pointer = match[1].toLowerCase();
         switch (pointer) {
           case "help":

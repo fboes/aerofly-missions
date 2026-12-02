@@ -20,13 +20,13 @@ export class SeeYouCup extends GarminFpl {
       .filter((parts: string[]): boolean => {
         return parts.length > 5 && parts[0] !== "name";
       })
-      .map((parts: string[]): GaminFplWaypoint => {
+      .map((parts: string[], index: number): GaminFplWaypoint => {
         return {
-          identifier: this.convertIdentifier(parts[1]),
+          identifier: this.convertIdentifier(parts[1] ?? `WP-${index.toString().padStart(4, "0")}`),
           type: this.convertWaypointType(Number(parts[2]) as SeeYouCupWaypointType),
-          lat: this.convertCoordinate(parts[3]),
-          lon: this.convertCoordinate(parts[4]),
-          elevationMeter: this.convertAltitude(parts[5]),
+          lat: this.convertCoordinate(parts[3] ?? "0"),
+          lon: this.convertCoordinate(parts[4] ?? "0"),
+          elevationMeter: this.convertAltitude(parts[5] ?? "0"),
         };
       });
   }

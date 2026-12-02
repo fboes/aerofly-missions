@@ -18,10 +18,9 @@ export const Quote = {
         });
     },
     unXml(text) {
-        const cdataMatch = text.match(/^<!\[CDATA\[(.+?)\]\]>$/);
-        return cdataMatch
-            ? cdataMatch[1]
-            : text.replace(/&([a-z]+);/g, (m, inner) => {
+        const cdataMatch = text.match(/^<!\[CDATA\[(.+?)\]\]>$/) || [];
+        return (cdataMatch[1] ||
+            text.replace(/&([a-z]+);/g, (m, inner) => {
                 switch (inner) {
                     case "lt":
                         return "<";
@@ -36,7 +35,7 @@ export const Quote = {
                     default:
                         return m;
                 }
-            });
+            }));
     },
     html(text) {
         return Quote.xml(text);

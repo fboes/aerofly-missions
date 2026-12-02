@@ -177,7 +177,9 @@ export class App {
                     currentWaypoint === this.mission.finish ? null : this.mission.checkpoints[waypointId] ?? null;
                 break;
             case "toggle-flyover":
-                this.mission.checkpoints[waypointId].flyOver = !this.mission.checkpoints[waypointId].flyOver;
+                if (this.mission.checkpoints[waypointId]) {
+                    this.mission.checkpoints[waypointId].flyOver = !this.mission.checkpoints[waypointId].flyOver;
+                }
                 break;
         }
         this.handleEventClickModalClose(target);
@@ -394,40 +396,44 @@ export class App {
                 const id = (target.closest("[data-cp-id]") || target).getAttribute("data-cp-id");
                 if (prop && id) {
                     const index = Number(id);
+                    const indexWaypoint = this.mission.checkpoints[index];
+                    if (!indexWaypoint) {
+                        break;
+                    }
                     switch (prop) {
                         case "name":
-                            this.mission.checkpoints[index].name = target.value;
+                            indexWaypoint.name = target.value;
                             if (index === 1) {
-                                this.mission.checkpoints[index].type = target.value.match(/^\d\d[LRCSGHUW]?$/)
+                                indexWaypoint.type = target.value.match(/^\d\d[LRCSGHUW]?$/)
                                     ? MissionCheckpoint.TYPE_DEPARTURE_RUNWAY
                                     : MissionCheckpoint.TYPE_WAYPOINT;
                             }
                             else if (index === this.mission.checkpoints.length - 2) {
-                                this.mission.checkpoints[index].type = target.value.match(/^\d\d[LRCSGHUW]?$/)
+                                indexWaypoint.type = target.value.match(/^\d\d[LRCSGHUW]?$/)
                                     ? MissionCheckpoint.TYPE_DESTINATION_RUNWAY
                                     : MissionCheckpoint.TYPE_WAYPOINT;
                             }
                             show |= App.SHOW_MAP;
                             break;
                         case "altitude_ft":
-                            this.mission.checkpoints[index].lon_lat.altitude_ft = target.valueAsNumber;
+                            indexWaypoint.lon_lat.altitude_ft = target.valueAsNumber;
                             break;
                         case "lat":
-                            this.mission.checkpoints[index].lon_lat.lat = target.valueAsNumber;
+                            indexWaypoint.lon_lat.lat = target.valueAsNumber;
                             show |= App.SHOW_MAP;
                             break;
                         case "lon":
-                            this.mission.checkpoints[index].lon_lat.lon = target.valueAsNumber;
+                            indexWaypoint.lon_lat.lon = target.valueAsNumber;
                             show |= App.SHOW_MAP;
                             break;
                         case "speed":
-                            this.mission.checkpoints[index].speed = target.valueAsNumber;
+                            indexWaypoint.speed = target.valueAsNumber;
                             this.mission.calculateCheckpoints();
                             const tr = target.closest("tr");
                             if (tr) {
-                                tr.querySelector(".heading").innerText = Outputtable.padThree(this.mission.checkpoints[index].heading);
+                                tr.querySelector(".heading").innerText = Outputtable.padThree(indexWaypoint.heading);
                                 tr.querySelector(".time_enroute").innerText =
-                                    Outputtable.convertHoursToMinutesString(this.mission.checkpoints[index].time_enroute);
+                                    Outputtable.convertHoursToMinutesString(indexWaypoint.time_enroute);
                             }
                             const table = target.closest("table");
                             if (table) {
@@ -437,7 +443,7 @@ export class App {
                             show |= App.SHOW_AIRPORTS | App.SHOW_MAP;
                             break;
                         case "frequency_mhz":
-                            this.mission.checkpoints[index].frequency_mhz = target.valueAsNumber;
+                            indexWaypoint.frequency_mhz = target.valueAsNumber;
                             break;
                     }
                 }
@@ -542,7 +548,9 @@ export class App {
                     return;
                 }
                 const featureId = currentFeature.id;
-                this.geoJson.features[featureId].geometry.coordinates = [coords.lng, coords.lat];
+                if (this.geoJson.features[featureId]) {
+                    this.geoJson.features[featureId].geometry.coordinates = [coords.lng, coords.lat];
+                }
                 if (featureId === 0) {
                     this.mission.origin_lon_lat.lon = coords.lng;
                     this.mission.origin_lon_lat.lat = coords.lat;
@@ -552,8 +560,11 @@ export class App {
                     this.mission.destination_lon_lat.lat = coords.lat;
                 }
                 else {
-                    this.mission.checkpoints[featureId - 1].lon_lat.lon = coords.lng;
-                    this.mission.checkpoints[featureId - 1].lon_lat.lat = coords.lat;
+                    const lastCp = this.mission.checkpoints[featureId - 1];
+                    if (lastCp) {
+                        lastCp.lon_lat.lon = coords.lng;
+                        lastCp.lon_lat.lat = coords.lat;
+                    }
                 }
                 source.setData(this.geoJson);
             };
@@ -576,6 +587,9 @@ export class App {
                     return;
                 }
                 const currentCheckpoint = this.mission.checkpoints[currentCheckpointIndex];
+                if (!currentCheckpoint) {
+                    return;
+                }
                 modal.setAttribute("data-cp-id", String(currentCheckpointIndex));
                 modal.querySelector('[data-type="delete"]').disabled =
                     currentFeature.id === 1 || currentFeature.id === this.mission.checkpoints.length - 1;
@@ -645,9 +659,8 @@ export class App {
         }
     }
     makeWeather() {
-        const lastHeading = this.mission.checkpoints.length
-            ? this.mission.checkpoints[this.mission.checkpoints.length - 1].direction
-            : Math.floor(Math.random() * 360);
+        const lastCheckpoint = this.mission.checkpoints[this.mission.checkpoints.length - 1];
+        const lastHeading = lastCheckpoint ? lastCheckpoint.direction : Math.floor(Math.random() * 360);
         this.mission.conditions.cloud.cover = Math.random();
         this.mission.conditions.cloud.height_feet = this.mission.conditions.cloud.cover
             ? 1000 + Math.floor(Math.random() * 91) * 100

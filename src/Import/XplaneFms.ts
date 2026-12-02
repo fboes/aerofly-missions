@@ -41,7 +41,7 @@ export class XplaneFms extends GarminFpl {
       }
 
       return {
-        identifier: m[2],
+        identifier: m[2] ?? `WP-${index.toString().padStart(4, "0")}`,
         type: this.convertWaypointType(Number(m[1]) as XplaneFmsWaypointType),
         lat: Number(m[4]),
         lon: Number(m[5]),

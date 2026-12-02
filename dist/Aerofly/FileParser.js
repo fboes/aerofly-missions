@@ -11,14 +11,14 @@ export class FileParser {
             .map((i) => Number(i));
     }
     getValue(subject, key, defaultValue = "") {
-        const match = subject.match(new RegExp("(?:\\]\\s*\\[" + key + "\\]\\s*\\[)([^\\]]*)(?:\\])"));
-        return match ? match[1] : defaultValue;
+        const match = subject.match(new RegExp("(?:\\]\\s*\\[" + key + "\\]\\s*\\[)([^\\]]*)(?:\\])")) ?? [];
+        return match[1] ?? defaultValue;
     }
     getValues(subject, key) {
         const match = subject.matchAll(new RegExp("(?:\\]\\s*\\[" + key + "\\]\\s*\\[)([^\\]]*)(?:\\])", "gm"));
         return match
             ? Array.from(match).map((m) => {
-                return m[1];
+                return m[1] ?? "";
             })
             : [];
     }

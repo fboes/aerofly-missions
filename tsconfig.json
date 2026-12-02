@@ -15,5 +15,8 @@
     "resolveJsonModule": true,
     "verbatimModuleSyntax": true,
     "types": ["node"],
+    "noUncheckedIndexedAccess": true,
+    "incremental": true,
+    "allowUnreachableCode": false
   }
 }

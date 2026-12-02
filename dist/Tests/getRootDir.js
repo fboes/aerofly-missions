@@ -1,6 +1,6 @@
 import path from "node:path";
 import fs from "node:fs";
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath } from "node:url";
 export function getRootDir() {
     return path.join(path.dirname(fileURLToPath(import.meta.url)), "../..");
 }

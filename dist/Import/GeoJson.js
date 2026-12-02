@@ -37,16 +37,18 @@ export class GeoJsonImport extends GarminFpl {
                 return {
                     identifier: "WP" + index.toFixed().padStart(2, "0"),
                     type: index === 0 || index === coordinates.length - 1 ? "AIRPORT" : "USER WAYPOINT",
-                    lon: coords[0],
-                    lat: coords[1],
+                    lon: coords[0] ?? 0,
+                    lat: coords[1] ?? 0,
                     elevationMeter: 0,
                 };
             });
-            if (json.features[0].properties.origin) {
-                this.waypoints[0].identifier = json.features[0].properties.origin;
+            const firstWaypoint = this.waypoints[0];
+            if (firstWaypoint && json.features[0].properties.origin) {
+                firstWaypoint.identifier = json.features[0].properties.origin;
             }
-            if (json.features[0].properties.destination) {
-                this.waypoints[coordinates.length - 1].identifier = json.features[0].properties.destination;
+            const lastWaypoint = this.waypoints[coordinates.length - 1];
+            if (lastWaypoint && json.features[0].properties.destination) {
+                lastWaypoint.identifier = json.features[0].properties.destination;
             }
         }
         else {

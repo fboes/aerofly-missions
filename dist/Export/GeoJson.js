@@ -138,7 +138,10 @@ export class GeoJson {
                 id: this.features.length,
                 geometry: {
                     type: "LineString",
-                    coordinates: [this.features[0].geometry.coordinates, this.features[1].geometry.coordinates],
+                    coordinates: [
+                        this.features[0]?.geometry.coordinates ?? [0, 0],
+                        this.features[1]?.geometry.coordinates ?? [0, 0],
+                    ],
                 },
                 properties: {
                     title: "Taxi",
@@ -174,8 +177,8 @@ export class GeoJson {
                 geometry: {
                     type: "LineString",
                     coordinates: [
-                        this.features[this.features.length - 2].geometry.coordinates,
-                        this.features[this.features.length - 1].geometry.coordinates,
+                        this.features[this.features.length - 2]?.geometry.coordinates ?? [0, 0],
+                        this.features[this.features.length - 1]?.geometry.coordinates ?? [0, 0],
                     ],
                 },
                 properties: {
@@ -196,6 +199,9 @@ export class GeoJson {
         mission.checkpoints.forEach((c, index) => {
             const turnRadius = this.getTurnRadius(c.ground_speed, mission.turn_time);
             const nextCheckpoint = mission.checkpoints[index + 1];
+            if (!nextCheckpoint) {
+                return;
+            }
             if (this.isHardTurnCheckpoint(c, nextCheckpoint, turnRadius)) {
                 lineCoordinates.push(this.getGeoJsonPosition(c.lon_lat));
             }
