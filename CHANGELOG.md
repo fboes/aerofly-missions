@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [20.30.6] - 2026-12-16
+
+- Added new aircraft
+
 ## [20.30.5] - 2026-12-02
 
 - Fixed SimBrief import, keeping LAT/LNG waypoints on import

@@ -198,13 +198,6 @@ export class Mission {
     return this._aircraft_livery;
   }
 
-  /**
-   * @param icao_airline will set the livery from the given airline code
-   */
-  set aircraft_livery_icao(icao_airline: string) {
-    this.aircraft_livery = AircraftFinder.getLiveryByIcaoCode(icao_airline.toUpperCase());
-  }
-
   get origin_country() {
     return this.icaoAirportToIsoCountry(this.origin_icao);
   }
